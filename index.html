@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Code Quest ป.4 — ตำนานผู้กล้าวิทยาการคำนวณ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&display=swap" rel="stylesheet">
@@ -140,6 +140,60 @@ input[type=text]{width:100%;font-family:inherit;font-size:20px;padding:8px 12px;
 #combo{font-weight:800;color:#ff9a2a;text-shadow:0 0 10px #ff5a00;font-size:18px;animation:pop .3s}
 .credit2{text-align:center;font-size:20px;color:#fff;background:linear-gradient(90deg,#0000,#000a,#0000);padding:8px 40px;text-shadow:0 2px 6px #000}.credit2 b{color:var(--gold);font-size:24px}.credit2 small{opacity:.8;font-size:14px}
 .tcredit{position:absolute;bottom:14px;left:0;right:0;margin:0 auto;width:fit-content;white-space:nowrap}
+
+/* ===== responsive: phones / tablets / desktops, portrait & landscape ===== */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html,body{height:100dvh}
+.stat{left:calc(10px + var(--sl));top:calc(10px + var(--st))}
+.topbtns{left:calc(10px + var(--sl));top:calc(96px + var(--st))}
+.mm{right:calc(10px + var(--sr));top:calc(10px + var(--st))}
+.quest{right:calc(10px + var(--sr));top:calc(212px + var(--st))}
+.log{left:calc(10px + var(--sl));bottom:calc(8px + var(--sb))}
+.skillbar{bottom:calc(8px + var(--sb))}
+#battle{bottom:calc(10px + var(--sb));max-height:calc(100dvh - 20px - var(--st) - var(--sb));overflow-y:auto;overscroll-behavior:contain}
+#dialog{bottom:calc(16px + var(--sb))}
+#flash{background:radial-gradient(circle,#fff6dc 0%,#ffd98a55 45%,transparent 75%)}
+.ib{touch-action:manipulation}.opt,.btn{touch-action:manipulation}
+/* tablets */
+@media (min-width:701px) and (max-width:1100px){
+  .qtext{font-size:21px}.opt{font-size:17px;min-height:52px}
+  .quest{width:160px}.mm{width:160px}.mm canvas{width:146px;height:146px}
+}
+/* phones portrait */
+@media (max-width:700px){
+  #battle{width:calc(100vw - 12px - var(--sl) - var(--sr));padding:10px 10px 8px;bottom:calc(6px + var(--sb));border-radius:14px}
+  .bhead .mn{font-size:15px}.bhead .bar{height:12px}
+  .qtext{font-size:17px;line-height:1.4;margin:2px 0 8px}
+  .opt{font-size:15px;min-height:46px;padding:7px 10px;gap:8px}.opt .k{min-width:26px;height:26px}
+  .fb{font-size:14px;padding:8px}.fb b{font-size:15px}.fb>div:first-child{font-size:24px!important}
+  .ib{width:36px;height:36px;font-size:17px}.topbtns{top:calc(82px + var(--st))}
+  #dialog{padding:10px}#dialog .face{min-width:52px;height:52px;font-size:32px}#dialog .txt{font-size:16px;min-height:40px}#dialog .who{font-size:15px}
+  #toast div{font-size:15px;padding:6px 14px}.dmg{font-size:26px}.dmg.big{font-size:40px}
+  .lbl{font-size:11px}.lbl.boss{font-size:13px}
+  #result .panel{padding:14px}.stars{font-size:46px}.keys{font-size:14px}
+  .btn{font-size:17px;padding:9px 16px}
+  #joy{bottom:calc(22px + var(--sb))!important;left:calc(16px + var(--sl))!important;width:124px!important;height:124px!important}
+}
+/* very small phones */
+@media (max-width:380px){.quest{display:none}.stat{transform:scale(.78)}.qtext{font-size:15px}.opt{font-size:14px}}
+/* phones landscape / short screens */
+@media (max-height:520px){
+  .log,.skillbar{display:none}
+  .stat{transform:scale(.72);transform-origin:0 0}.topbtns{top:calc(66px + var(--st))}.ib{width:34px;height:34px;font-size:16px}
+  .mm{width:104px;padding:4px}.mm canvas{width:94px;height:94px}.mm .rn{font-size:10px}
+  .quest{top:calc(130px + var(--st));width:150px;font-size:11px;padding:5px 8px}
+  #battle{width:min(860px,calc(100vw - 16px - var(--sl) - var(--sr)));padding:8px 12px;bottom:calc(4px + var(--sb));max-height:calc(100dvh - 8px)}
+  .bhead{margin-bottom:2px}.qtext{font-size:15px;margin:0 0 6px;min-height:0}
+  .opts{grid-template-columns:1fr 1fr!important;gap:6px}.opt{font-size:14px;min-height:38px;padding:5px 8px}.opt .k{min-width:22px;height:22px;font-size:13px}
+  .fb{margin-top:6px;font-size:13px;padding:6px 8px}.fb b{font-size:14px}.fb>div:first-child{font-size:22px!important}
+  #dialog{padding:8px;bottom:calc(6px + var(--sb))}#dialog .face{min-width:44px;height:44px;font-size:26px}#dialog .txt{font-size:15px;min-height:0}
+  .logo{font-size:min(10vw,64px)}.tbtns{margin-bottom:5vh}
+  #banner div{font-size:min(9vw,54px)}.dmg{font-size:24px}.dmg.big{font-size:36px}
+  #joy{bottom:calc(16px + var(--sb))!important;left:calc(16px + var(--sl))!important;width:118px!important;height:118px!important}
+  #create .panel,#result .panel,#map .panel{max-height:calc(100dvh - 12px)}
+}
+@media (max-width:700px),(max-height:520px){body.fight .quest,body.fight .topbtns{display:none}}
+@media (prefers-reduced-motion:reduce){#flash{display:none}}
 </style>
 </head>
 <body>
